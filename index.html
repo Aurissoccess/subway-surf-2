@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Subway Surfers 3D - Endless Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/subway-surf-2/assets/index-C-1GRz65.js"></script>
+  <link rel="stylesheet" crossorigin href="/subway-surf-2/assets/index-DpekTD5n.css">
+</head>
+<body>
+  <!-- 3D Canvas Container -->
+  <div id="game-container"></div>
+
+  <!-- UI Overlay Layer -->
+  <div id="ui-layer">
+
+    <!-- HUD Overlay (Visible during PLAYING & PAUSED) -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="stat-card score-card">
+          <span class="stat-label">SCORE</span>
+          <span id="score-text" class="stat-value">000000</span>
+        </div>
+        <div class="stat-card multiplier-card">
+          <span id="multiplier-text" class="multiplier-badge">1x</span>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="stat-card coin-card">
+          <div class="coin-icon-mini"></div>
+          <span id="coin-text" class="stat-value">0</span>
+        </div>
+        <button id="btn-sound" class="icon-btn" title="Toggle Mute">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="btn-pause" class="icon-btn" title="Pause Game">
+          <span>⏸️</span>
+        </button>
+      </div>
+
+      <!-- Distance Progress Indicator -->
+      <div class="speed-bar-container">
+        <div id="speed-bar-fill" class="speed-bar-fill"></div>
+      </div>
+
+      <!-- Mobile Touch Helper Buttons (For touch or easy clicking) -->
+      <div id="touch-controls" class="touch-controls">
+        <div class="touch-row">
+          <button id="touch-up" class="touch-btn">▲</button>
+        </div>
+        <div class="touch-row">
+          <button id="touch-left" class="touch-btn">◄</button>
+          <button id="touch-down" class="touch-btn">▼</button>
+          <button id="touch-right" class="touch-btn">►</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Start Menu Overlay -->
+    <div id="menu-screen" class="screen-overlay">
+      <div class="menu-content glass-panel">
+        <h1 class="game-title">SUBWAY<br><span class="title-sub">RUNNER 3D</span></h1>
+        <p class="tagline">CHALLENGE THE ENDLESS TRACK</p>
+
+        <div class="high-score-box">
+          <span class="trophy-icon">🏆</span>
+          <div>
+            <div class="high-score-label">BEST RECORD</div>
+            <div id="menu-highscore" class="high-score-val">0</div>
+          </div>
+        </div>
+
+        <button id="btn-start" class="btn-primary pulse-anim">
+          <span>TAP / PRESS SPACE TO PLAY</span>
+        </button>
+
+        <div class="controls-guide">
+          <div class="guide-item">
+            <kbd>W</kbd> / <kbd>▲</kbd> / <kbd>Space</kbd>
+            <span>Jump</span>
+          </div>
+          <div class="guide-item">
+            <kbd>S</kbd> / <kbd>▼</kbd>
+            <span>Slide / Roll</span>
+          </div>
+          <div class="guide-item">
+            <kbd>A</kbd> <kbd>D</kbd> / <kbd>◄</kbd> <kbd>►</kbd>
+            <span>Move Lanes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Screen Modal -->
+    <div id="pause-screen" class="screen-overlay hidden">
+      <div class="modal-content glass-panel">
+        <h2>GAME PAUSED</h2>
+        <div class="pause-actions">
+          <button id="btn-resume" class="btn-primary">RESUME</button>
+          <button id="btn-restart-pause" class="btn-secondary">RESTART</button>
+          <button id="btn-menu-pause" class="btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen Overlay -->
+    <div id="game-over-screen" class="screen-overlay hidden">
+      <div class="modal-content glass-panel game-over-panel">
+        <div class="crashed-banner">CRASHED!</div>
+        
+        <div id="new-record-badge" class="new-record-badge hidden">🎉 NEW HIGH SCORE! 🎉</div>
+
+        <div class="results-grid">
+          <div class="result-box">
+            <span class="res-label">FINAL SCORE</span>
+            <span id="final-score" class="res-val">0</span>
+          </div>
+          <div class="result-box">
+            <span class="res-label">COINS COLLECTED</span>
+            <span id="final-coins" class="res-val gold-text">0</span>
+          </div>
+          <div class="result-box">
+            <span class="res-label">DISTANCE</span>
+            <span id="final-distance" class="res-val">0 m</span>
+          </div>
+          <div class="result-box">
+            <span class="res-label">HIGH SCORE</span>
+            <span id="final-highscore" class="res-val">0</span>
+          </div>
+        </div>
+
+        <div class="game-over-actions">
+          <button id="btn-replay" class="btn-primary pulse-anim">REPLAY</button>
+          <button id="btn-menu-over" class="btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
